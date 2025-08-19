@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ตรวจสอบค่า pH ในน้ำ</title>
+  <style>
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #e1bee7);
+      text-align: center;
+      padding: 50px;
+    }
+
+    h1 {
+      color: #6a1b9a;
+      font-size: 32px;
+    }
+
+    label {
+      font-size: 20px;
+      color: #00796b;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 18px;
+      width: 100px;
+      border: 2px solid #4dd0e1;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      margin-left: 10px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #388e3c;
+    }
+
+    #result {
+      margin-top: 30px;
+      font-size: 22px;
+      font-weight: bold;
+      padding: 20px;
+      border-radius: 10px;
+      display: inline-block;
+      max-width: 80%;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌊 ตรวจสอบค่า pH ในน้ำสำหรับสัตว์น้ำ 🐟</h1>
+
+  <label for="phInput">กรอกค่า pH:</label>
+  <input type="number" step="0.1" id="phInput" placeholder="เช่น 7.0">
+  <button onclick="checkPH()">ตรวจสอบ</button>
+
+  <div id="result"></div>
+
+  <script>
+    function checkPH() {
+      const ph = parseFloat(document.getElementById("phInput").value);
+      const result = document.getElementById("result");
+
+      if (isNaN(ph)) {
+        result.textContent = "⚠️ กรุณากรอกตัวเลขค่า pH ที่ถูกต้อง";
+        result.style.backgroundColor = "#ffccbc";
+        result.style.color = "#d84315";
+        return;
+      }
+
+      if (ph <= 4.0) {
+        result.textContent = "❌ pH 4.0 หรือต่ำกว่า: เป็นจุดอันตรายทำให้ปลาตายได้";
+        result.style.backgroundColor = "#f44336";
+        result.style.color = "white";
+      } else if (ph > 4.0 && ph < 6.5) {
+        result.textContent = "⚠️ pH 4.0-6.0: ปลาบางชนิดอาจไม่ตาย แต่ผลผลิตต่ำ เจริญเติบโตช้า และการสืบพันธุ์หยุดชะงัก";
+        result.style.backgroundColor = "#ffb74d";
+        result.style.color = "#4e342e";
+      } else if (ph >= 6.5 && ph <= 9.0) {
+        result.textContent = "✅ pH 6.5-9.0: ระดับที่เหมาะสมต่อการเพาะเลี้ยงสัตว์น้ำ";
+        result.style.backgroundColor = "#81c784";
+        result.style.color = "#1b5e20";
+      } else if (ph > 9.0 && ph < 11.0) {
+        result.textContent = "⚠️ pH 9.0-11.0: ไม่เหมาะสมหากสัตว์น้ำอยู่ในค่านี้นาน";
+        result.style.backgroundColor = "#fff176";
+        result.style.color = "#f57f17";
+      } else if (ph >= 11.0) {
+        result.textContent = "❌ pH 11 หรือมากกว่า: เป็นพิษต่อปลา";
+        result.style.backgroundColor = "#e53935";
+        result.style.color = "white";
+      } else {
+        result.textContent = "ไม่สามารถประมวลผลค่า pH นี้ได้";
+        result.style.backgroundColor = "#e0e0e0";
+        result.style.color = "#000000";
+      }
+    }
+  </script>
+
+</body>
+</html>
